@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-canvas-light text-gray-700 antialiased transition-colors duration-200;
+    }
+
+    .dark body {
+        @apply bg-canvas-dark text-gray-300;
+    }
+}
+
+@layer components {
+    /* Thin, theme-aware scrollbars */
+    .scroll-slim {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+    }
+    .scroll-slim::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .scroll-slim::-webkit-scrollbar-thumb {
+        @apply rounded-full bg-gray-300/60 dark:bg-white/10;
+    }
+    .scroll-slim::-webkit-scrollbar-track {
+        background: transparent;
+    }
+}
+
+/* Keep dark-mode form autofill from flashing a white background */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e5e7eb;
+    -webkit-box-shadow: 0 0 0 1000px #1f232c inset;
+}
